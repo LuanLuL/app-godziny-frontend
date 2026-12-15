@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Tooltip, TooltipProps } from "@mui/material";
+import { Box, TooltipProps } from "@mui/material";
 import SysIcon from "../sysIcon/SysIcons";
 import { MyTooltip } from "../myTooltip/MyTooltip";
 

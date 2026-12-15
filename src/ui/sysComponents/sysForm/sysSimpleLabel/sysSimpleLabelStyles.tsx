@@ -8,7 +8,7 @@ interface IStyles {
 }
 
 const SysSimpleLabelStyles: IStyles = {
-  TypographyLabel: styled(Typography)(({ theme }) => ({
+  TypographyLabel: styled(Typography)(() => ({
     overflow: "hidden",
     whiteSpace: "nowrap",
     textOverflow: "ellipsis",

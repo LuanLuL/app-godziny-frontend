@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { IconTooltip } from "../../sysComponents/iconTooltip/IconTooltip";
 import {
@@ -13,7 +13,7 @@ import {
   SysRadioField,
 } from "../../sysComponents/sysForm/sysRadioField/SysRadioField";
 import { SysDatePicker } from "../../sysComponents/sysForm/sysDatePicker/SysDatePicker";
-import SysAppContext from "../../../app/AppContext";
+import { useAppContext } from "../../../app/context/AppContext";
 import DeleteDialog from "../../sysComponents/showDialog/custom/deleteDialog/DeleteDialog";
 import ConfirmDialog from "../../sysComponents/showDialog/custom/confirmDialog/ConfirmDialog";
 import SysIcon from "../../sysComponents/sysIcon/SysIcons";
@@ -28,6 +28,12 @@ import {
 } from "../../sysComponents/complexTable/ComplexTable";
 import { usePaginationAndSort } from "../../../shared/hooks/usePaginationAndSorts";
 import sysSizing from "../../sysMaterialUi/sizing/sysSizes";
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "http://localhost:8080",
+  withCredentials: true,
+});
 
 interface IUser {
   matricula: string | null;
@@ -92,8 +98,7 @@ type Form = {
 
 export const Example = () => {
   const storageKey = "exampleState";
-  const { showNotification, showDialog, closeDialog } =
-    useContext(SysAppContext);
+  const { showNotification, showDialog, closeDialog } = useAppContext();
 
   const { page, handlePageChange } = usePaginationAndSort({
     storageKey,
@@ -197,6 +202,22 @@ export const Example = () => {
 
   console.log(valueForm);
 
+  const handleLogin = async () => {
+    try {
+      const response = await api.post("/auth/login", {
+        email: "adm@cefet.com",
+        senha: "123456",
+      });
+
+      console.log("LOGIN = ", response);
+      console.log("DATA = ", response.data);
+      console.log("STATUS = ", response.status);
+      console.log("HEADERS = ", response.headers);
+    } catch (error) {
+      console.log("ERROR = ", error);
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -256,6 +277,7 @@ export const Example = () => {
                 message: "Teste número 1",
               });
               console.log("Clicou no primary button!", event);
+              handleLogin();
             }}
           />
           <SysButton

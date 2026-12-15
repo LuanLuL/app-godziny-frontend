@@ -1,7 +1,7 @@
-import React, { useContext } from "react";
+import React from "react";
 import { AppBar, Box, IconButton, Toolbar } from "@mui/material";
 import Styles, { appHeaderStyles } from "./AppHeaderStyles";
-import SysAppContext from "../../../app/AppContext";
+import { useAppContext } from "../../../app/context/AppContext";
 import BasicTabs from "./components/basicTabs/BasicTabs";
 import SysIcon from "../../sysComponents/sysIcon/SysIcons";
 import { sysShadows } from "../../sysMaterialUi/shadow/sysShadows";
@@ -13,7 +13,7 @@ interface IAppHeaderProps {
 }
 
 export const AppHeader: React.FC<IAppHeaderProps> = ({ open, setOpen }) => {
-  const { isMobile } = useContext(SysAppContext);
+  const { isMobile } = useAppContext();
 
   return (
     <AppBar

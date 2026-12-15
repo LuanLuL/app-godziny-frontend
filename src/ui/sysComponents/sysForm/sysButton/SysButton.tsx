@@ -1,22 +1,34 @@
 import React from "react";
-import { ButtonProps, Typography } from "@mui/material";
+import { ButtonProps, SxProps, Theme, Typography } from "@mui/material";
 import { SysButtonContainer } from "./sysButtonStyles";
 
 interface ISysButtonProps extends ButtonProps {
   mode: "primary" | "secondary" | "link";
   label: string;
-  onClick: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  sxMap?: {
+    button?: SxProps<Theme>;
+    label?: SxProps<Theme>;
+  };
 }
 
 export const SysButton: React.FC<ISysButtonProps> = ({
   mode,
   label,
-  onClick,
+  onClick = () => {},
+  sxMap,
   ...props
 }) => {
   return (
-    <SysButtonContainer mode={mode} onClick={onClick} {...props}>
-      <Typography variant="body1">{label}</Typography>
+    <SysButtonContainer
+      mode={mode}
+      sx={sxMap?.button}
+      onClick={onClick}
+      {...props}
+    >
+      <Typography variant="body1" sx={sxMap?.label}>
+        {label}
+      </Typography>
     </SysButtonContainer>
   );
 };

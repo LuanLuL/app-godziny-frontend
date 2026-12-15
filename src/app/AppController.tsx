@@ -2,7 +2,6 @@
 import React, { useCallback, useState } from "react";
 import { useTheme, useMediaQuery } from "@mui/material";
 import { AppLayout } from "../ui/layout/appLayout/AppLayout";
-import Context, { IAppContext } from "./AppContext";
 import {
   AppNotificationStack,
   IAppNotification,
@@ -13,10 +12,13 @@ import {
   IShowDialogProps,
   ShowDialog,
 } from "../ui/sysComponents/showDialog/ShowDialog";
+import { AppProvider } from "./context/AppProvider";
+import { User } from "../modules/users/api/userSch";
 
 const defaultState: ISysGeneralComponentsCommon = { open: false };
 
 export const UseAppController: React.FC = () => {
+  const [user, setUser] = useState<User | null>(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const [notifications, setNotifications] = useState<IAppNotification[]>([]);
@@ -64,22 +66,22 @@ export const UseAppController: React.FC = () => {
     [],
   );
 
-  const providerValue: IAppContext = {
-    showNotification: addNotification,
-    showDialog: showDialogHandler,
-    closeDialog: handleCloseDialog,
-    isMobile: isMobile,
-  };
-
   return (
-    <Context.Provider value={providerValue}>
+    <AppProvider
+      user={user}
+      setUser={setUser}
+      showNotification={addNotification}
+      showDialog={showDialogHandler}
+      closeDialog={handleCloseDialog}
+      isMobile={isMobile}
+    >
       <AppLayout />
       <AppNotificationStack
         notifications={notifications}
         removeNotification={removeNotification}
       />
       <ShowDialog {...showDialog} />
-    </Context.Provider>
+    </AppProvider>
   );
 };
 

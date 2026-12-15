@@ -1,7 +1,8 @@
 import React, { ChangeEvent } from "react";
-import { TextFieldProps, Typography } from "@mui/material";
+import { SxProps, TextFieldProps, Theme, Typography } from "@mui/material";
 import Styles from "./SysTextFieldStyles";
 import { SysSimpleLabel } from "../sysSimpleLabel/SysSimpleLabel";
+import { InputAdornment } from "@mui/material";
 
 type ISysTextField = {
   label: string;
@@ -13,6 +14,15 @@ type ISysTextField = {
   showNumberCaracters?: boolean;
   maxLength?: number;
   changeValue: (event: ChangeEvent<HTMLInputElement>) => void;
+  startIcon?: React.ReactNode;
+  endIcon?: React.ReactNode;
+  sxMap?: {
+    container?: SxProps<Theme>;
+    sysSimpleLabel?: React.ComponentProps<typeof SysSimpleLabel>["sxMap"];
+    textField?: SxProps<Theme>;
+    errorMessageBody?: SxProps<Theme>;
+    errorMessageText?: SxProps<Theme>;
+  };
 } & TextFieldProps;
 
 export const SysTextField: React.FC<ISysTextField> = ({
@@ -25,6 +35,10 @@ export const SysTextField: React.FC<ISysTextField> = ({
   showNumberCaracters = false,
   maxLength = 15,
   changeValue,
+  startIcon,
+  endIcon,
+  slotProps,
+  sxMap,
   ...props
 }) => {
   function onChange(event: ChangeEvent<HTMLInputElement>) {
@@ -40,10 +54,11 @@ export const SysTextField: React.FC<ISysTextField> = ({
   };
 
   return (
-    <Styles.Container>
+    <Styles.Container sx={sxMap?.container}>
       <SysSimpleLabel
         label={label ?? "Digite um texto"}
         disabled={props.disabled ?? false}
+        sxMap={sxMap?.sysSimpleLabel}
       />
       <Styles.MyTextField
         value={value}
@@ -51,15 +66,42 @@ export const SysTextField: React.FC<ISysTextField> = ({
         placeholder={placeholder}
         sx={{
           maxWidth: maxWidth,
+          ...sxMap?.textField,
         }}
         error={error}
         disabled={props.disabled}
         inputProps={{ maxLength: showNumberCaracters ? maxLength : undefined }}
+        slotProps={{
+          ...slotProps,
+          input: (ownerState) => ({
+            ...(typeof slotProps?.input === "function"
+              ? slotProps.input(ownerState)
+              : slotProps?.input),
+
+            ...(startIcon && {
+              startAdornment: (
+                <InputAdornment position="start">{startIcon}</InputAdornment>
+              ),
+            }),
+
+            ...(endIcon && {
+              endAdornment: (
+                <InputAdornment position="end">{endIcon}</InputAdornment>
+              ),
+            }),
+          }),
+        }}
         {...props}
       />
-      <Styles.ErrorMessageBody sx={{ maxWidth: maxWidth }}>
+      <Styles.ErrorMessageBody
+        sx={{ maxWidth: maxWidth, ...sxMap?.errorMessageBody }}
+      >
         {error && (
-          <Styles.ErrorMessageText variant="caption" color="error">
+          <Styles.ErrorMessageText
+            variant="caption"
+            color="error"
+            sx={sxMap?.errorMessageText}
+          >
             {msgError}
           </Styles.ErrorMessageText>
         )}

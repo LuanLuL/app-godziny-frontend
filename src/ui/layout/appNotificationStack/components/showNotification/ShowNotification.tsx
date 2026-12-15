@@ -16,7 +16,7 @@ import {
   ShowNotificationStyles,
 } from "./ShowNotificationStyles";
 import { MyTooltip } from "../../../../sysComponents/myTooltip/MyTooltip";
-import SysAppContext from "../../../../../app/AppContext";
+import { useAppContext } from "../../../../../app/context/AppContext";
 
 export interface IShowNotificationProps {
   position?: number;
@@ -37,7 +37,7 @@ export const ShowNotification: React.FC<IShowNotificationProps> = ({
   type = "default",
   message,
 }) => {
-  const { isMobile } = React.useContext(SysAppContext);
+  const { isMobile } = useAppContext();
 
   useEffect(() => {
     if (open && onOpen) {

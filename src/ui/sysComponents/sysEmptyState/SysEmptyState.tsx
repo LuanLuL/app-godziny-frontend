@@ -1,10 +1,4 @@
-import {
-  alpha,
-  SxProps,
-  Theme,
-  Typography,
-  TypographyProps,
-} from "@mui/material";
+import { alpha, SxProps, Theme, Typography } from "@mui/material";
 import Styles from "./SysEmptyStateStyles";
 
 interface ISysEmptyStateProps {

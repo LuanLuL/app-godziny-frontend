@@ -2,7 +2,6 @@ import { Box, BoxProps, styled } from "@mui/material";
 import { ElementType } from "react";
 import sysSizing from "../../sysMaterialUi/sizing/sysSizes";
 import { sysShadows } from "../../sysMaterialUi/shadow/sysShadows";
-import { yellow } from "@mui/material/colors";
 
 interface IStyles {
   Table: ElementType<BoxProps>;
