@@ -5,8 +5,8 @@ import { SysSimpleLabel } from "../sysSimpleLabel/SysSimpleLabel";
 import { InputAdornment } from "@mui/material";
 
 type ISysTextField = {
-  label: string;
-  value: string;
+  label?: string;
+  value: string | null;
   placeholder?: string;
   maxWidth?: string;
   error?: boolean;
@@ -26,9 +26,9 @@ type ISysTextField = {
 } & TextFieldProps;
 
 export const SysTextField: React.FC<ISysTextField> = ({
-  label,
+  label = "Digite um texto",
   value,
-  placeholder = `Digite o ${label}`,
+  placeholder = `Digite o ${label ?? "texto"}`,
   maxWidth = "1000px",
   error = false,
   msgError = "Algo deu errado, por favor, tente novamente.",
@@ -48,7 +48,7 @@ export const SysTextField: React.FC<ISysTextField> = ({
   const showNumberCaractersComponent = () => {
     return (
       <Styles.ShowNumberCaractersBody>
-        <Typography variant="caption">{`${value.length}/${maxLength}`}</Typography>
+        <Typography variant="caption">{`${value?.length ?? 0}/${maxLength}`}</Typography>
       </Styles.ShowNumberCaractersBody>
     );
   };
@@ -56,7 +56,7 @@ export const SysTextField: React.FC<ISysTextField> = ({
   return (
     <Styles.Container sx={sxMap?.container}>
       <SysSimpleLabel
-        label={label ?? "Digite um texto"}
+        label={label}
         disabled={props.disabled ?? false}
         sxMap={sxMap?.sysSimpleLabel}
       />

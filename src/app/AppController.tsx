@@ -1,5 +1,5 @@
 /* eslint-disable */
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useState, useLayoutEffect } from "react";
 import { useTheme, useMediaQuery } from "@mui/material";
 import { AppLayout } from "../ui/layout/appLayout/AppLayout";
 import {
@@ -14,6 +14,8 @@ import {
 } from "../ui/sysComponents/showDialog/ShowDialog";
 import { AppProvider } from "./context/AppProvider";
 import { User } from "../modules/users/api/userSch";
+import { registerNotificationHandler } from "./service/NotificationService";
+import { clearToken } from "../auth/AuthToken";
 
 const defaultState: ISysGeneralComponentsCommon = { open: false };
 
@@ -32,12 +34,22 @@ export const UseAppController: React.FC = () => {
         prev.length >= Number(MAX_NOTIFICATIONS || 0)
           ? prev.slice(0, Number(MAX_NOTIFICATIONS) - 1)
           : prev;
+
       return [next, ...oldNotifications];
     });
   }, []);
 
+  useLayoutEffect(() => {
+    return registerNotificationHandler(addNotification);
+  }, [addNotification]);
+
   const removeNotification = useCallback((id: string) => {
     setNotifications((prev) => prev.filter((n) => n.id !== id));
+  }, []);
+
+  const logout = useCallback(() => {
+    clearToken();
+    setUser(null);
   }, []);
 
   const showDialogHandler = useCallback((props?: IShowDialogProps) => {
@@ -74,6 +86,7 @@ export const UseAppController: React.FC = () => {
       showDialog={showDialogHandler}
       closeDialog={handleCloseDialog}
       isMobile={isMobile}
+      logout={logout}
     >
       <AppLayout />
       <AppNotificationStack

@@ -17,6 +17,7 @@ export type AppContextType = {
     ) => void,
   ) => void;
   isMobile: boolean;
+  logout: () => void;
 };
 
 export const WizardAppCtx = createContext<AppContextType | undefined>(

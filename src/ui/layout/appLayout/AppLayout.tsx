@@ -15,7 +15,7 @@ export const AppLayout = React.memo(() => {
   return (
     <Router>
       <ScrollToTop />
-      {!user ? (
+      {user ? (
         <Styles.AppScreen>
           <AppHeader open={openSideAppBar} setOpen={setOpenSideAppBar} />
           <Styles.AppBody sx={{ flexDirection: !isMobile ? "row" : "column" }}>

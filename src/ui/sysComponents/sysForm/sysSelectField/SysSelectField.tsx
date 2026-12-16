@@ -25,8 +25,8 @@ export type IOptionToSysSelectField = {
 };
 
 type ISysSelectField = {
-  label: string;
-  value: string;
+  label?: string;
+  value: string | null;
   changeValue: (event: SelectChangeEvent<string>) => void;
   options?: IOptionToSysSelectField[];
   placeholder?: string;
@@ -39,6 +39,7 @@ type ISysSelectField = {
   sxMap?: {
     container?: SxProps<Theme>;
     menuProps?: SxProps<Theme>;
+    sysSimpleLabel?: React.ComponentProps<typeof SysSimpleLabel>["sxMap"];
   };
 } & SelectProps;
 
@@ -112,8 +113,9 @@ export const SysSelectField: React.FC<ISysSelectField> = ({
   return (
     <Styles.Container sx={sxMap?.container}>
       <SysSimpleLabel
-        label={label ?? "Digite um texto"}
+        label={label ?? "Selecione um valor"}
         disabled={props.disabled ?? false}
+        sxMap={sxMap?.sysSimpleLabel}
       />
       <Styles.MySelectField
         labelId={`MySelectFieldLabelIdOf${label}`}

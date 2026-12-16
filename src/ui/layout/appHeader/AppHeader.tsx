@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { AppBar, Box, IconButton, Toolbar } from "@mui/material";
 import Styles, { appHeaderStyles } from "./AppHeaderStyles";
 import { useAppContext } from "../../../app/context/AppContext";
@@ -6,6 +6,7 @@ import BasicTabs from "./components/basicTabs/BasicTabs";
 import SysIcon from "../../sysComponents/sysIcon/SysIcons";
 import { sysShadows } from "../../sysMaterialUi/shadow/sysShadows";
 import sysSizing from "../../sysMaterialUi/sizing/sysSizes";
+import { UserDrawer } from "./components/userDrawer/UserDrawer";
 
 interface IAppHeaderProps {
   open: boolean;
@@ -13,7 +14,31 @@ interface IAppHeaderProps {
 }
 
 export const AppHeader: React.FC<IAppHeaderProps> = ({ open, setOpen }) => {
-  const { isMobile } = useAppContext();
+  const { isMobile, user } = useAppContext();
+
+  const [userDrawerAnchor, setUserDrawerAnchor] = useState<HTMLElement | null>(
+    null,
+  );
+
+  const handleOpenUserDrawer = (event: React.MouseEvent<HTMLElement>) => {
+    setUserDrawerAnchor(event.currentTarget);
+  };
+
+  const handleCloseUserDrawer = () => {
+    setUserDrawerAnchor(null);
+  };
+
+  const getInitials = (name: string) => {
+    return name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((word) => word.charAt(0))
+      .join("")
+      .toUpperCase();
+  };
+
+  console.log(user);
 
   return (
     <AppBar
@@ -58,11 +83,15 @@ export const AppHeader: React.FC<IAppHeaderProps> = ({ open, setOpen }) => {
                 sx={{ color: (t) => t.palette.common.black }}
               />
             </IconButton>
-            <Box
-              component="img"
-              src={"/assets/imgs/avatar.png"}
-              alt="avatarApp"
-              sx={appHeaderStyles.imgAvatar(isMobile)}
+            <Styles.UserAvatar
+              sx={{ cursor: "pointer" }}
+              onClick={handleOpenUserDrawer}
+            >
+              {getInitials(user?.nome ?? "")}
+            </Styles.UserAvatar>
+            <UserDrawer
+              anchorEl={userDrawerAnchor}
+              onClose={handleCloseUserDrawer}
             />
           </Styles.HeaderOptions>
         </Styles.HeaderRoutes>

@@ -104,6 +104,7 @@ const SysSelectFieldStyles: IStyles = {
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
     pr: sysSizing.spacingFixedMd,
+    textAlign: "left",
   })),
   TextInputSelectedOptionContainer: styled(Box)(() => ({
     display: "flex",

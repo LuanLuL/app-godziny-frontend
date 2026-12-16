@@ -19,6 +19,7 @@ type ProviderProps = {
     ) => void,
   ) => void;
   isMobile: boolean;
+  logout: () => void;
 };
 
 export const AppProvider: React.FC<ProviderProps> = ({
@@ -29,6 +30,7 @@ export const AppProvider: React.FC<ProviderProps> = ({
   showDialog,
   closeDialog,
   isMobile,
+  logout,
 }) => {
   const value = useMemo<AppContextType>(
     () => ({
@@ -38,8 +40,17 @@ export const AppProvider: React.FC<ProviderProps> = ({
       showDialog,
       closeDialog,
       isMobile,
+      logout,
     }),
-    [user, setUser, showNotification, showDialog, closeDialog, isMobile],
+    [
+      user,
+      setUser,
+      showNotification,
+      showDialog,
+      closeDialog,
+      isMobile,
+      logout,
+    ],
   );
 
   return (

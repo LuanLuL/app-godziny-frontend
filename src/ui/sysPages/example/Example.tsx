@@ -28,12 +28,6 @@ import {
 } from "../../sysComponents/complexTable/ComplexTable";
 import { usePaginationAndSort } from "../../../shared/hooks/usePaginationAndSorts";
 import sysSizing from "../../sysMaterialUi/sizing/sysSizes";
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://localhost:8080",
-  withCredentials: true,
-});
 
 interface IUser {
   matricula: string | null;
@@ -202,22 +196,6 @@ export const Example = () => {
 
   console.log(valueForm);
 
-  const handleLogin = async () => {
-    try {
-      const response = await api.post("/auth/login", {
-        email: "adm@cefet.com",
-        senha: "123456",
-      });
-
-      console.log("LOGIN = ", response);
-      console.log("DATA = ", response.data);
-      console.log("STATUS = ", response.status);
-      console.log("HEADERS = ", response.headers);
-    } catch (error) {
-      console.log("ERROR = ", error);
-    }
-  };
-
   return (
     <Box
       sx={{
@@ -277,7 +255,6 @@ export const Example = () => {
                 message: "Teste número 1",
               });
               console.log("Clicou no primary button!", event);
-              handleLogin();
             }}
           />
           <SysButton
